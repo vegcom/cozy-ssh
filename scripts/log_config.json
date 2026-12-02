@@ -26,8 +26,8 @@
   },
   "loggers": {
     "cozy_ssh": {
-      "handlers": ["console_debug"],
-      "level": "DEBUG",
+      "handlers": ["console_info"],
+      "level": "INFO",
       "propagate": false
     }
   }

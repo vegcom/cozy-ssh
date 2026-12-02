@@ -52,20 +52,20 @@ def main() -> None:
 
 
         if jump:
-            log.info(f'[+] routing: {original} {"(via " + jump + ")"}')
+            log.debug(f'[+] routing: {original} {"(via " + jump + ")"}')
         else:
-            log.info(f'[+] connecting: {original}')
+            log.debug(f'[+] connecting: {original}')
 
         old = path.read_text(encoding="utf-8") if path.exists() else None
 
         if old is None:
-            log.info("[+] creating %s", path.name)
+            log.debug("[+] creating %s", path.name)
             path.write_text(body, encoding="utf-8")
         elif old != body:
-            log.info("[+] replacing %s", path.name)
+            log.debug("[+] replacing %s", path.name)
             path.write_text(body, encoding="utf-8")
         else:
-            log.info("[+] using cached %s", path.name)
+            log.debug("[+] using cached %s", path.name)
 
     except Exception as e:
         log.error("%s: %s", path, e)
