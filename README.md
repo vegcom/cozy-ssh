@@ -38,17 +38,17 @@ Start-Service ssh-agent
 
 ### Tokens (preffer docse)
 
-|Token|Meaning|
-|-|-|
-|%h|Host name from the Host line in your SSH config (after alias resolution)|
-|%n|Original hostname as given on the command line (before alias resolution)|
-|%p|Port number|
-|%r|Remote username|
-|%u|Local username|
-|%l|Local hostname|
-|%L|Local hostname (without domain)|
-|%d|Local user's home directory|
-|%C|A hash of %l%p%h%r — useful for unique socket paths in ControlPath|
+| Token | Meaning                                                                  |
+| ----- | ------------------------------------------------------------------------ |
+| %h    | Host name from the Host line in your SSH config (after alias resolution) |
+| %n    | Original hostname as given on the command line (before alias resolution) |
+| %p    | Port number                                                              |
+| %r    | Remote username                                                          |
+| %u    | Local username                                                           |
+| %l    | Local hostname                                                           |
+| %L    | Local hostname (without domain)                                          |
+| %d    | Local user's home directory                                              |
+| %C    | A hash of %l%p%h%r — useful for unique socket paths in ControlPath       |
 
 ## Games / CI
 

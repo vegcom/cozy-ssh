@@ -1,28 +1,35 @@
-import sys
-import os
+#!/usr/bin/env python
 import argparse
 import json
+import os
+import sys
 
 try:
-  import logging.config
-  script_dir = os.path.dirname(os.path.abspath(__file__))
-  with open(f'{script_dir}/log_config.json', 'r', encoding="utf-8") as f:
-      log_conf = json.load(f)
-  logging.config.dictConfig(log_conf)
+    import logging.config
+
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    with open(f"{script_dir}/log_config.json", "r", encoding="utf-8") as f:
+        log_conf = json.load(f)
+    logging.config.dictConfig(log_conf)
 except Exception as e:
     import logging
+
     log = logging.getLogger(__name__)
-    log.error(getattr(e, '__dict__', str(e)))
+    log.error(getattr(e, "__dict__", str(e)))
+
 
 def main():
     parser = argparse.ArgumentParser(
-            description="cozy-ssh local session state mapper",
-            formatter_class=argparse.ArgumentDefaultsHelpFormatter
+        description="cozy-ssh local session state mapper",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
 
-    parser.add_argument("os",
-            help="Evaluate if system is a particular platform",
-            default="linux", choices=["linux", "windows", "win32", "win"])
+    parser.add_argument(
+        "os",
+        help="Evaluate if system is a particular platform",
+        default="linux",
+        choices=["linux", "windows", "win32", "win"],
+    )
 
     log = logging.getLogger("cozy_ssh")
 
@@ -39,6 +46,7 @@ def main():
         sys.exit(0)
     else:
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

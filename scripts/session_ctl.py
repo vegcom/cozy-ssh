@@ -1,3 +1,4 @@
+#!/usr/bin/env python
 """Write ~/.ssh/cache/session_%C.conf for Include on this ssh parse.
 
 OpenSSH tokens, in order: %n %h %C %L %j.
@@ -48,13 +49,12 @@ def main() -> None:
 
         for line in body.split(" "):
             if "__" in line:
-                log.debug(f'[+] Found Gateway Metric: {line}')
-
+                log.debug(f"[+] Found Gateway Metric: {line}")
 
         if jump:
             log.debug(f'[+] routing: {original} {"(via " + jump + ")"}')
         else:
-            log.debug(f'[+] connecting: {original}')
+            log.debug(f"[+] connecting: {original}")
 
         old = path.read_text(encoding="utf-8") if path.exists() else None
 

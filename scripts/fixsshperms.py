@@ -1,4 +1,4 @@
-#!python3
+#!/usr/bin/env python
 import platform
 import shutil
 import subprocess
@@ -8,11 +8,13 @@ BASE = Path(__file__).resolve().parent
 DIST = BASE / "dist"
 SSH_DIR = Path.home() / ".ssh"
 
+
 def find_pwsh() -> str:
     for exe in ("pwsh", "powershell"):
         if shutil.which(exe):
             return exe
     raise RuntimeError("No PowerShell interpreter found")
+
 
 def main() -> None:
     if not SSH_DIR.exists():
@@ -27,6 +29,7 @@ def main() -> None:
     else:
         print("Detected Unix → running fixperms.sh")
         subprocess.run(["sh", str(DIST / "fixperms.sh")], check=True)
+
 
 if __name__ == "__main__":
     main()
